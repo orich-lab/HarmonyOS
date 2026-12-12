@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="960" height="640" fill="#f7f9fc"/>
+
+  <!-- 标题 -->
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="bold" fill="#1a2b4a">鸿蒙南向设备开发 + 北向应用开发 综合实训</text>
+  <text x="480" y="76" text-anchor="middle" font-size="14" fill="#5b6b85">OpenHarmony / KaihongOS 设备端　·　HarmonyOS / DevEco 应用端</text>
+
+  <!-- 左侧：南向 -->
+  <rect x="30" y="100" width="440" height="510" rx="14" fill="#ffffff" stroke="#d5e2f5" stroke-width="2"/>
+  <rect x="30" y="100" width="440" height="52" rx="14" fill="#2563eb"/>
+  <rect x="30" y="138" width="440" height="14" fill="#2563eb"/>
+  <text x="250" y="134" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">南向 · 设备开发</text>
+  <text x="250" y="176" text-anchor="middle" font-size="13" fill="#4a5b75">KHP-EB500（Hi3863，RISC-V）· KaihongOS 4.1.2 Lite</text>
+
+  <!-- 南向步骤 -->
+  <g font-size="14" fill="#22304a">
+    <rect x="55" y="196" width="390" height="60" rx="8" fill="#eef4ff"/>
+    <text x="72" y="220" font-weight="bold" fill="#1d4ed8">① 环境搭建</text>
+    <text x="72" y="242">VirtualBox + Ubuntu　hb / GN / Ninja + gcc_riscv32　Remote-SSH</text>
+
+    <rect x="55" y="266" width="390" height="60" rx="8" fill="#eef4ff"/>
+    <text x="72" y="290" font-weight="bold" fill="#1d4ed8">② 编译开关</text>
+    <text x="72" y="312">enable_function.gni　一次只启用一个实验，避免外设冲突</text>
+
+    <rect x="55" y="336" width="390" height="60" rx="8" fill="#eef4ff"/>
+    <text x="72" y="360" font-weight="bold" fill="#1d4ed8">③ 四个外设实验</text>
+    <text x="72" y="382">HelloWorld · GPIO 点灯 · ADC 采样 · UART 回显</text>
+
+    <rect x="55" y="406" width="390" height="60" rx="8" fill="#eef4ff"/>
+    <text x="72" y="430" font-weight="bold" fill="#1d4ed8">④ 智慧农业综合</text>
+    <text x="72" y="452">温湿度 / 土壤 / 风扇 / 水泵 + 软总线上报 + License 授权</text>
+
+    <rect x="55" y="476" width="390" height="60" rx="8" fill="#eef4ff"/>
+    <text x="72" y="500" font-weight="bold" fill="#1d4ed8">⑤ 烧录与验证</text>
+    <text x="72" y="522">BurnTool（750000）· UartAssist（115200）· pyserial 脚本</text>
+  </g>
+  <text x="250" y="578" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">全量编译 358/358 模块通过</text>
+
+  <!-- 右侧：北向 -->
+  <rect x="490" y="100" width="440" height="510" rx="14" fill="#ffffff" stroke="#e5dcf6" stroke-width="2"/>
+  <rect x="490" y="100" width="440" height="52" rx="14" fill="#7c3aed"/>
+  <rect x="490" y="138" width="440" height="14" fill="#7c3aed"/>
+  <text x="710" y="134" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">北向 · 应用开发</text>
+  <text x="710" y="176" text-anchor="middle" font-size="13" fill="#4a5b75">DevEco Studio　·　ArkTS / ArkUI　·　Stage 模型</text>
+
+  <g font-size="14" fill="#22304a">
+    <rect x="515" y="196" width="390" height="60" rx="8" fill="#f5f0ff"/>
+    <text x="532" y="220" font-weight="bold" fill="#6d28d9">① 可交互计算器</text>
+    <text x="532" y="242">表达式解析 · 按钮事件 · 退格 / 百分号 / 连续运算修正</text>
+
+    <rect x="515" y="266" width="390" height="60" rx="8" fill="#f5f0ff"/>
+    <text x="532" y="290" font-weight="bold" fill="#6d28d9">② 贪吃蛇小游戏</text>
+    <text x="532" y="312">游戏循环 · 方向控制 · 碰撞判定 · 重新开始</text>
+
+    <rect x="515" y="336" width="390" height="60" rx="8" fill="#f5f0ff"/>
+    <text x="532" y="360" font-weight="bold" fill="#6d28d9">③ 记账本应用</text>
+    <text x="532" y="382">ArkTS 严格模式错误 44 处修复 · RDB 数据库 · 签名构建</text>
+
+    <rect x="515" y="406" width="390" height="60" rx="8" fill="#f5f0ff"/>
+    <text x="532" y="430" font-weight="bold" fill="#6d28d9">④ ChatKit 即时通讯</text>
+    <text x="532" y="452">Map Kit / Media Library Kit · 头像 / 图片 / 位置 · API12→11</text>
+
+    <rect x="515" y="476" width="390" height="60" rx="8" fill="#f5f0ff"/>
+    <text x="532" y="500" font-weight="bold" fill="#6d28d9">⑤ OHPM 三方库集成</text>
+    <text x="532" y="522">harmony-dialog · crypto-js · axios　弹窗 / 加密 / 网络请求</text>
+  </g>
+  <text x="710" y="578" text-anchor="middle" font-size="13" font-weight="bold" fill="#6d28d9">多工程构建 + 真机安装验证</text>
+
+  <!-- 中间连接箭头 -->
+  <text x="480" y="360" text-anchor="middle" font-size="30" fill="#94a3b8">⇄</text>
+</svg>

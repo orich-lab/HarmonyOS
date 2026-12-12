@@ -1,6 +1,15 @@
 # 鸿蒙南向设备开发与北向应用开发综合实训
 
+![OpenHarmony](https://img.shields.io/badge/OpenHarmony-4.1.2%20Lite-blue)
+![KaihongOS](https://img.shields.io/badge/KaihongOS-EB500%20%2F%20Hi3863-green)
+![ArkTS](https://img.shields.io/badge/ArkTS-DevEco%20Studio-purple)
+![构建](https://img.shields.io/badge/编译-358%2F358%20通过-brightgreen)
+
 > OpenHarmony / KaihongOS 全栈实践：从底层设备驱动到上层应用开发，完整覆盖环境搭建、交叉编译、外设驱动、软总线组网与 ArkTS 应用开发链路。
+
+## 项目架构总览
+
+![项目架构总览](assets/overview.svg)
 
 ## 一、项目简介
 
@@ -41,11 +50,39 @@
 | ADC 电压采样 | `En_Adc` | GPIO10 复用 ADC 通道 3 + 回调读取 | 串口与 OLED 同步显示电压，随变阻器变化 |
 | UART 通信 | `En_UartDemo` | UART0 阻塞式收发（115200-8-N-1） | 字符逐字节回显 |
 
+### 南向开发流程
+
+```mermaid
+flowchart LR
+    A[改编译开关<br/>enable_function.gni] --> B[hb build -f<br/>交叉编译 RISC-V]
+    B --> C[生成 .fwpkg<br/>固件包]
+    C --> D[BurnTool 烧录<br/>COM5 @ 750000]
+    D --> E[RST 重启]
+    E --> F[串口验证<br/>115200-8-N-1]
+    F -->|现象不符| A
+    F -->|验证通过| G[完成]
+```
+
 ### 3.3 智慧农业综合实践
 
 - 多模块联动：DHT11 温湿度、土壤湿度 ADC 采样、风扇 / 水泵 / 蜂鸣器 GPIO 执行器
 - 阈值联动逻辑：`fanSwitch==1 && 温度>阈值` 触发风扇，`pumpSwitch==1 && 湿度<阈值` 触发水泵，阈值由智慧屏经软总线下发
 - 问题定位：`erase all` 烧录会擦除 Flash 中的 License 授权信息，而软总线启动强制校验 License，导致设备无法被智慧屏发现。通过启动日志与源码交叉验证定位根因，完成 License 重新激活。
+
+**阈值联动逻辑：**
+
+```mermaid
+flowchart TD
+    S1[DHT11 温湿度传感器] --> L{温度 > 阈值?}
+    S2[土壤湿度 ADC] --> M{湿度 < 阈值?}
+    SW1[风扇开关 fanSwitch] --> L
+    SW2[水泵开关 pumpSwitch] --> M
+    L -->|是 且开关开| FAN[启动风扇 GPIO6 + temp_alarm 上报]
+    M -->|是 且开关开| PUMP[启动水泵 GPIO12 + soil_alarm 上报]
+    FAN --> SB[软总线 Distributed Softbus]
+    PUMP --> SB
+    SB --> SCREEN[智慧屏显示 + 阈值下发]
+```
 
 ## 四、北向应用开发
 
