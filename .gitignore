@@ -1,0 +1,29 @@
+# 编译产物
+*.fwpkg
+*.bin
+*.hex
+*.o
+*.a
+out/
+build/
+
+# 工具链压缩包
+*.tar.gz
+*.tar
+*.zip
+
+# 日志
+*.log
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# 敏感信息
+.env
+*.p12
+*.cer
+*.p7b
